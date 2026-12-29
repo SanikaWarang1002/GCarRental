@@ -63,10 +63,18 @@ app.listen(PORT, () => {
   console.log(`Server is running on PORT: ${PORT}`);
 });
 
-mongoose.connect("mongodb://127.0.0.1:27017/vehicle-rental")
+// mongoose.connect("mongodb://127.0.0.1:27017/vehicle-rental")
+//   .then(() => {
+//     console.log("Connected to Mongo DB");
+//   })
+//   .catch(err => {
+//     console.error("Something went wrong while connecting to MongoDB");
+// });
+
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
-    console.log("Connected to Mongo DB");
+    console.log("Connected to MongoDB Atlas");
   })
   .catch(err => {
-    console.error("Something went wrong while connecting to MongoDB");
+    console.error("Something went wrong while connecting to MongoDB", err.message);
 });
