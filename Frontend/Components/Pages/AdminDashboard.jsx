@@ -36,7 +36,7 @@ export default function AdminDashboard() {
       setLoading(true);
 
       const res = await axios.get(
-        "http://localhost:8000/api/v1/vehicles"
+        "https://gcarrental-backend.onrender.com/api/v1/vehicles"
       );
 
       setVehicles(res.data.vehicles || res.data);
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
           .map((item) => item.trim()),
       };
       await axios.post(
-        "http://localhost:8000/api/v1/vehicles",
+        "https://gcarrental-backend.onrender.com/api/v1/vehicles",
         vehicleData,
         {
           headers: {
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
     const token = localStorage.getItem("token");
 
     const response = await axios.put(
-      `http://localhost:8000/api/v1/vehicles/${editingVehicle._id}`,
+      `https://gcarrental-backend.onrender.com/api/v1/vehicles/${editingVehicle._id}`,
       editingVehicle,
       {
         headers:{
@@ -151,7 +151,7 @@ export default function AdminDashboard() {
   const handleDeleteVehicle = async (id) => {
     try {
       await axios.delete(
-        `http://localhost:8000/api/v1/vehicles/${id}`,
+        `https://gcarrental-backend.onrender.com/api/v1/vehicles/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
     try{
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:8000/api/v1/locations/create",
+      const response = await fetch("https://gcarrental-backend.onrender.com/api/v1/locations/create",
         {
         method: "POST",
         headers: {
@@ -228,7 +228,7 @@ export default function AdminDashboard() {
   const fetchLocations = async()=>{
     try{
       const response = await fetch(
-        "http://localhost:8000/api/v1/locations"
+        "https://gcarrental-backend.onrender.com/api/v1/locations"
       );
 
       const data = await response.json();
@@ -299,7 +299,7 @@ export default function AdminDashboard() {
   const fetchPricingRules = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:8000/api/v1/pricing"
+        "https://gcarrental-backend.onrender.com/api/v1/pricing"
       );
 
       setPricingRules(res.data);
@@ -333,7 +333,7 @@ export default function AdminDashboard() {
     if (editingId) {
 
       await axios.put(
-        `http://localhost:8000/api/v1/pricing/${editingId}`,
+        `https://gcarrental-backend.onrender.com/api/v1/pricing/${editingId}`,
         pricingForm,
         {
           headers: {
@@ -348,7 +348,7 @@ export default function AdminDashboard() {
     else {
 
       await axios.post(
-        "http://localhost:8000/api/v1/pricing",
+        "https://gcarrental-backend.onrender.com/api/v1/pricing",
         pricingForm,{
           headers: {
             Authorization: `Bearer ${token}`
@@ -388,7 +388,7 @@ export default function AdminDashboard() {
   try {
 
     await axios.delete(
-      `http://localhost:8000/api/v1/pricing/${id}`,
+      `https://gcarrental-backend.onrender.com/api/v1/pricing/${id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -428,7 +428,7 @@ const fetchBookings = async () => {
     const token = localStorage.getItem("token");
 
     const res = await axios.get(
-      "http://localhost:8000/api/v1/bookings/admin",
+      "https://gcarrental-backend.onrender.com/api/v1/bookings/admin",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -456,7 +456,7 @@ const handleBookingStatus = async (bookingId, status) => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      `http://localhost:8000/api/v1/bookings/status/${bookingId}`,
+      `https://gcarrental-backend.onrender.com/api/v1/bookings/status/${bookingId}`,
       {
         method: "PUT",
         headers: {
@@ -499,7 +499,7 @@ const handleBookingStatus = async (bookingId, status) => {
     console.log("TOKEN:", token);
 
     const res = await axios.get(
-      "http://localhost:8000/api/v1/payments/admin",
+      "https://gcarrental-backend.onrender.com/api/v1/payments/admin",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -524,7 +524,7 @@ useEffect(() => {
 const fetchUsers = async () => {
   try {
     const { data } = await axios.get(
-      "http://localhost:8000/api/v1/users",
+      "https://gcarrental-backend.onrender.com/api/v1/users",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -546,7 +546,7 @@ useEffect(() => {
 const handleUserBlock = async (id) => {
   try {
     await axios.put(
-      `http://localhost:8000/api/v1/users/block/${id}`,
+      `https://gcarrental-backend.onrender.com/api/v1/users/block/${id}`,
       {},
       {
         headers: {
@@ -572,7 +572,7 @@ const handleUserDelete = async (id) => {
 
   try {
     await axios.delete(
-      `http://localhost:8000/api/v1/users/${id}`,
+      `https://gcarrental-backend.onrender.com/api/v1/users/${id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

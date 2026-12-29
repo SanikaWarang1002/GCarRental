@@ -35,7 +35,7 @@ const BrandDetails = () => {
   useEffect(() =>{
     const fetchVehicles = async () => {
       try{
-        const res = await fetch("http://localhost:8000/api/v1/vehicles")
+        const res = await fetch("https://gcarrental-backend.onrender.com/api/v1/vehicles")
 
         const data = await res.json();
 

@@ -69,7 +69,7 @@ const Booking = () => {
       };
 
       const res = await axios.post(
-        "http://localhost:8000/api/v1/bookings/create",
+        "https://gcarrental-backend.onrender.com/api/v1/bookings/create",
         bookingData,
         {
           headers: {
@@ -102,7 +102,7 @@ const Booking = () => {
 const fetchVehicles = async () => {
   try {
     const res = await axios.get(
-      "http://localhost:8000/api/v1/vehicles"
+      "https://gcarrental-backend.onrender.com/api/v1/vehicles"
     );
 
     setVehicles(res.data.vehicles);

@@ -18,7 +18,7 @@ const PaymentButton = ({ booking, validateBilling }) => {
 
       // CREATE ORDER
       const { data } = await axios.post(
-        "http://localhost:8000/api/v1/payments/create-order",
+        "https://gcarrental-backend.onrender.com/api/v1/payments/create-order",
         {
           amount,
         },
@@ -46,7 +46,7 @@ const PaymentButton = ({ booking, validateBilling }) => {
         try{
           // VERIFY PAYMENT
           const verifyRes = await axios.post(
-            "http://localhost:8000/api/v1/payments/verify-payment",
+            "https://gcarrental-backend.onrender.com/api/v1/payments/verify-payment",
             {
               razorpay_order_id: response.razorpay_order_id,
 
@@ -71,7 +71,7 @@ const PaymentButton = ({ booking, validateBilling }) => {
 
             // const token = localStorage.getItem("token");
 
-            await axios.put(`http://localhost:8000/api/v1/bookings/confirm/${bookingId}`,
+            await axios.put(`https://gcarrental-backend.onrender.com/api/v1/bookings/confirm/${bookingId}`,
               {
                 paymentMethod: "Razorpay",
                 transactionId: response.razorpay_payment_id,

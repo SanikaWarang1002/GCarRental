@@ -38,7 +38,7 @@ const ResetPassword = () => {
       setLoading(true);
 
       const { data } = await axios.put(
-        `http://localhost:8000/api/v1/users/reset-password/${id}`,
+        `https://gcarrental-backend.onrender.com/api/v1/users/reset-password/${id}`,
         {
           password,
         }

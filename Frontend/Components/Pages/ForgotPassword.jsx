@@ -24,7 +24,7 @@ const ForgotPassword = () => {
       setLoading(true);
 
       const { data } = await axios.post(
-        "http://localhost:8000/api/v1/users/forgot-password",
+        "https://gcarrental-backend.onrender.com/api/v1/users/forgot-password",
         { email }
       );
       alert(data.message);

@@ -57,7 +57,7 @@ const Checkout = () => {
     const token = localStorage.getItem("token");
 
     const updateRes = await axios.put(
-  `http://localhost:8000/api/v1/bookings/update/${booking._id}`,
+  `https://gcarrental-backend.onrender.com/api/v1/bookings/update/${booking._id}`,
   {
     fullName: `${billingData.firstName} ${billingData.lastName}`,
     email: billingData.email,
@@ -75,7 +75,7 @@ console.log("UPDATE RESPONSE:", updateRes.data);
     console.log("Booking ID:", booking.id);
 
     const response = await fetch(
-      `http://localhost:8000/api/v1/bookings/confirm/${booking.id}`,
+      `https://gcarrental-backend.onrender.com/api/v1/bookings/confirm/${booking.id}`,
       {
         method: "PUT",
         headers: {

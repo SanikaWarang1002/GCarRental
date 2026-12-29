@@ -39,7 +39,7 @@ const CarDetails = () => {
     try {
 
       const response = await fetch(
-        `http://localhost:8000/api/v1/vehicles/slug/${slug}`
+        `https://gcarrental-backend.onrender.com/api/v1/vehicles/slug/${slug}`
       );
 
       const data = await response.json();
@@ -47,7 +47,7 @@ const CarDetails = () => {
       setCar(data.vehicle);
 
       const carsResponse = await fetch(
-        "http://localhost:8000/api/v1/vehicles"
+        "https://gcarrental-backend.onrender.com/api/v1/vehicles"
       );
 
       const carsData = await carsResponse.json();
@@ -87,7 +87,7 @@ const CarDetails = () => {
 
   try{
     const response = await fetch(
-      "http://localhost:8000/api/v1/bookings/create",
+      "https://gcarrental-backend.onrender.com/api/v1/bookings/create",
       {
         method: "POST",
 
@@ -166,7 +166,7 @@ const handleBookingRequest = async () => {
 
   try {
 
-    const response = await fetch("http://localhost:8000/api/v1/bookings/create",
+    const response = await fetch("https://gcarrental-backend.onrender.com/api/v1/bookings/create",
     {
       method: "POST",
 

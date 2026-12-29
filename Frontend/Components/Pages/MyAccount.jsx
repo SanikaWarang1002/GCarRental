@@ -58,7 +58,7 @@ const [preferences, setPreferences] = useState({
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:8000/api/v1/bookings/my-bookings",
+      "https://gcarrental-backend.onrender.com/api/v1/bookings/my-bookings",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -121,7 +121,7 @@ const [preferences, setPreferences] = useState({
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:8000/api/v1/users/profile",
+      "https://gcarrental-backend.onrender.com/api/v1/users/profile",
       {
         method: "PUT",
 
